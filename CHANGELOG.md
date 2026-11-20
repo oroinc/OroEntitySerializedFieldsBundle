@@ -12,6 +12,13 @@ The current file describes significant changes in the code that may affect the u
 - [3.1.0](#310-2019-01-30)
 - [3.0.0](#300-2018-07-27)
 
+## UNRELEASED
+
+### Changed
+
+#### EntitySerializedFieldsBundle
+* Changed the `oro_serialized_fields.property_accessor.read_reflection_extractor` and `oro_serialized_fields.property_accessor.write_reflection_extractor` services to use `\Oro\Component\PhpUtils\Inflector\EnglishInflector`, so symfony/string updates no longer change the add and remove method names the `property_accessor` service looks for.
+
 ## 5.0.0 (2022-01-26)
 [Show detailed list of changes](incompatibilities-5-0.md)
 

@@ -178,12 +178,16 @@ services:
 
     oro_serialized_fields.property_accessor.read_reflection_extractor:
         class: Oro\Bundle\EntitySerializedFieldsBundle\PropertyInfo\ReflectionExtractor
-        arguments: [[], null, null, false]
+        arguments:
+            $mutatorPrefixes: []
+            $enableConstructorExtraction: false
+            $inflector: !service { class: Oro\Component\PhpUtils\Inflector\EnglishInflector }
 
     oro_serialized_fields.property_accessor.write_reflection_extractor:
         class: Oro\Bundle\EntitySerializedFieldsBundle\PropertyInfo\ReflectionExtractor
         arguments:
             $mutatorPrefixes: ['set']
+            $inflector: !service { class: Oro\Component\PhpUtils\Inflector\EnglishInflector }
 
     oro_serialized_fields.normalizer.fields_compound_normalizer:
         class: Oro\Bundle\EntitySerializedFieldsBundle\Normalizer\CompoundSerializedFieldsNormalizer
